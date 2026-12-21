@@ -1,17 +1,18 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "schema": 1,
   "counts": {
     "ciqual": 3272,
-    "produits": 0,
+    "produits": 161,
     "excluded": 212
   },
   "sha256": {
     "ciqual.json": "01b989160d9aedf159040b1ec7988606afc8926be2ac241415785428942a376d",
-    "produits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "produits.json": "adbd906572ef722ae0a8585c80c77c283995a5dd65050b5b432d35731f3b74c1",
     "excluded.json": "c9789d2e3534c779f87b72c7b27e85452f34c374e83b304c62452880add34880",
     "categories.json": "cfc513303817d20399854a99b96e22b3412144f35f20834d7032dfd44d1cdab8",
     "synonymes.json": "a2d7614f087f87de5d1afe54729e676c081011a5ae9702a1c4cc0bde898d17f3",
     "portions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-  }
+  },
+  "updated_at": "2026-12-21T21:19:11.825151+00:00"
 }
