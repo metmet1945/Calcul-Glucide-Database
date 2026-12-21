@@ -1,0 +1,60 @@
+name: Controle qualite catalogue
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogue-import
+  cancel-in-progress: false
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Auditer le catalogue
+        run: |
+          python - <<'PYCODE'
+          import json, hashlib, pathlib, math, re, unicodedata, collections
+          from datetime import datetime, timezone
+          p=pathlib.Path('.')
+          def load(n): return json.loads((p/n).read_text())
+          def save(n,v): (p/n).write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+          def norm(s): return ' '.join(re.findall(r'[a-z0-9]+',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()))
+          m=load('version.json')
+          for n,h in m['sha256'].items():
+              if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError('Empreinte invalide: '+n)
+          a=load('ciqual.json'); b=load('produits.json'); counts=collections.Counter(); seen=set()
+          for r in a+b:
+              c=r['carbs']; assert type(c) in (int,float) and math.isfinite(c) and 0<=c<=100
+              assert r['basis'] in ('100 g','100 ml') and r['name'] and r['source']
+          for r in b:
+              code=r['code']; assert code not in seen; seen.add(code)
+              r['search']=norm(r['name']+' '+r.get('brand',''))
+              r['basis_status']='inferred' if r.get('basis_inferred') else 'unconfirmed'
+              r['requires_label_check']=True
+              counts[r['basis_status']]+=1
+              if r['carbs']==0: counts['zero_carbs']+=1
+              if not r.get('image_url'): counts['missing_image']+=1
+              if not re.fullmatch(r'\d{8}|\d{12,14}',code): counts['unusual_barcode']+=1
+          save('produits.json',b)
+          (p/'catalogue').mkdir(exist_ok=True)
+          parts=[]
+          for i in range(0,len(b),5000):
+              n=f'catalogue/produits-{i//5000+1:03}.json'; save(n,b[i:i+5000]); parts.append(n)
+          report={'counts':{'ciqual':len(a),'produits':len(b),'excluded':len(load('excluded.json'))},'quality':dict(counts),'note':'Controle structurel uniquement. Unites et valeurs OFF a confirmer sur emballage. Aucun changement de valeur nutritionnelle.'}
+          save('qualite.json',report)
+          m['version']='0.6.'+str(int(m['version'].split('.')[-1])+1 if m['version'].startswith('0.6.') else 0); m['counts']=report['counts']; m['product_parts']=parts; m['updated_at']=datetime.now(timezone.utc).isoformat(); m['sha256']={n:hashlib.sha256((p/n).read_bytes()).hexdigest() for n in sorted(set(m['sha256'])|set(parts)|{'qualite.json'})}
+          save('version.json',m)
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PYCODE
+      - name: Publier le rapport et le catalogue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add produits.json catalogue/ qualite.json version.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Audit qualite catalogue'
+          git push
