@@ -28,7 +28,7 @@ jobs:
           old=load('version.json')
           for n,h in old['sha256'].items():
               if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError('Empreinte invalide: '+n)
-          products={r['code']:r for r in load('produits.json')}
+          products={r['code']:r for n in (old.get('product_parts') or ['produits.json']) for r in load(n)}
           initial=len(products)
           url='https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
           path='/tmp/off-products.tsv.gz'
@@ -69,14 +69,14 @@ jobs:
                   img=r.get('image_small_url') or r.get('image_url') or ''
                   if img.startswith('https://images.openfoodfacts.org/'): products[code]['image_url']=img
                   if len(products)%5000==0: print('Produits retenus:',len(products),flush=True)
-          if len(products)==initial:
+          if len(products)==initial and not (p/'produits.json').exists():
               print('::warning::Aucun nouveau produit; catalogue conserve')
               raise SystemExit(0)
           a=load('ciqual.json'); e=load('excluded.json'); b=list(products.values())
           for r in a+b:
               assert type(r['carbs']) in (int,float) and math.isfinite(r['carbs']) and 0<=r['carbs']<=100
               assert r['basis'] in ('100 g','100 ml') and r['name'] and r['source']
-          save('produits.json',b)
+          (p/'produits.json').unlink(missing_ok=True)
           (p/'catalogue').mkdir(exist_ok=True)
           for f in (p/'catalogue').glob('produits-*.json'): f.unlink()
           parts=[]
@@ -92,7 +92,14 @@ jobs:
               for r in rows:
                   code=str(r['code']); extra=aliases.get(code,[]) if source=='ciqual' else []
                   index.append({'id':source+':'+code,'code':code,'source':source,'name':norm(r['name']),'brand':norm(r.get('brand') or ''),'aliases':[norm(x) for x in extra if isinstance(x,str)],'category':norm(r.get('category') or '')})
-          save('index-recherche.json',index)
+          (p/'index-recherche.json').unlink(missing_ok=True)
+          for f in (p/'catalogue').glob('index-*.json'): f.unlink()
+          index_parts=[]
+          for i in range(0,len(index),10000):
+              n=f'catalogue/index-{i//10000+1:03}.json'; save(n,index[i:i+10000]); index_parts.append(n)
+          m['index_parts']=index_parts
+          m['sha256'].pop('index-recherche.json',None)
+          for n in index_parts: m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
           if (p/'regles-recherche.json').exists():
               rules=load('regles-recherche.json'); rules['count']=len(index); save('regles-recherche.json',rules)
           for n in ['index-recherche.json','regles-recherche.json']:
@@ -104,9 +111,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add produits.json version.json LICENSES.md index-recherche.json regles-recherche.json
+          git add -A
+          python -c "import pathlib,subprocess; files=subprocess.check_output(['git','diff','--cached','--name-only','--diff-filter=ACM','-z']).decode().split(chr(0)); assert all(pathlib.Path(f).stat().st_size < 95000000 for f in files if f), 'Fichier trop volumineux'"
           if [ -d catalogue ]; then git add catalogue/; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Import catalogue France Open Food Facts'
           git push
-
