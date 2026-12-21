@@ -1,0 +1,60 @@
+name: Enrichissement boissons et portions
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogue-import
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enrichir sans conversion implicite
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, re, math, unicodedata, time, urllib.request
+          from datetime import datetime, timezone
+          p=pathlib.Path('.')
+          def load(n): return json.loads((p/n).read_text())
+          def save(n,v): (p/n).write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n')
+          def norm(s): return ' '.join(re.findall('[a-z0-9]+',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()))
+          m=load('version.json')
+          for n,h in m['sha256'].items():
+              if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError('Empreinte invalide: '+n)
+          a=load('ciqual.json'); b=load('produits.json')
+          # Explicit package quantities are not evidence of nutrition reference units.
+          # Publish generic measurement shortcuts, not guessed food-specific serving weights.
+          presets={'weight_g':[25,50,100,150,200,250],'volume_ml':[100,125,150,200,250,330,500], 'note':'Raccourcis de saisie uniquement; aucune portion ni densite supposee.'}
+          save('raccourcis-quantites.json',presets)
+          liquids=[]
+          for r in a:
+              name=norm(r['name'])
+              if re.search(r'\b(jus|boisson|lait|soda|nectar|sirop|eau)\b',name):
+                  liquids.append({'code':r.get('code'),'name':r['name'],'carbs':r['carbs'],'basis':r['basis'],'source':r['source'],'volume_requires_label_or_density':True})
+          save('boissons-ciqual.json',liquids)
+          # Exact product API may supply an explicit 100 ml basis; never infer it from TSV.
+          # Candidate drinks can be collected later from the bulk export; this run publishes a safe entry schema.
+          save('regles-portions.json',{'schema':1,'allowed_units':['g','ml'],'require_explicit_basis':True,'require_matching_unit':True,'require_label_check_off':True,'portion_requires_measured_quantity':True,'allow_density_conversion':False})
+          report={'ciqual_liquid_candidates':len(liquids),'brand_products_preserved':len(b),'new_brand_drinks':0,'food_specific_portions_added':0,'note':'Les boissons CIQUAL restent exprimees pour 100 g. Aucun passage automatique en ml.'}
+          save('enrichissement.json',report)
+          m['version']='0.7.'+str(int(m['version'].split('.')[-1])+1 if m['version'].startswith('0.7.') else 0)
+          m['updated_at']=datetime.now(timezone.utc).isoformat()
+          for n in ['raccourcis-quantites.json','boissons-ciqual.json','regles-portions.json','enrichissement.json']:
+              m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
+          save('version.json',m)
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Publier
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add raccourcis-quantites.json boissons-ciqual.json regles-portions.json enrichissement.json version.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Enrichissement prudent des boissons et quantites'
+          git push
