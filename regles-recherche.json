@@ -1,0 +1,1 @@
+{"normalisation":"NFKD, minuscules, oe, ae, ponctuation vers espaces","ranking":["code exact","nom exact","alias exact","prefixe nom","tous les mots dans nom et marque","categorie"],"fuzzy":"A implementer dans application; suggestions uniquement, jamais selection automatique","preserve_distinctions":["cru","cuit","sec","reconstitue","sans sucre","egoutte"],"count":30082}
