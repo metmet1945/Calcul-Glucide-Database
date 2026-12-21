@@ -1,0 +1,1062 @@
+[
+  {
+    "code": "25035",
+    "name": "Sauté d'agneau au curry, préemballé",
+    "raw_carbs": null
+  },
+  {
+    "code": "25220",
+    "name": "Choucroute cuisinée aux lardons, sans garniture, égouttée, cuite",
+    "raw_carbs": "<0.1"
+  },
+  {
+    "code": "25400",
+    "name": "Croque-monsieur, jambon, fromage et beurre, fait maison",
+    "raw_carbs": null
+  },
+  {
+    "code": "13004",
+    "name": "Avocat, chair sans peau, sans noyau, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "15030",
+    "name": "Graine germée de radis, fraîche, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "20106",
+    "name": "Champignon, truffe noire, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "20127",
+    "name": "Pourpier, feuille, cru",
+    "raw_carbs": null
+  },
+  {
+    "code": "20159",
+    "name": "Champignon, oronge vraie, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "20161",
+    "name": "Champignon, rosé des prés, cru",
+    "raw_carbs": null
+  },
+  {
+    "code": "20270",
+    "name": "Épinard, jeunes pousses pour salades, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "20040",
+    "name": "Poireau, cuit",
+    "raw_carbs": null
+  },
+  {
+    "code": "20135",
+    "name": "Fondue de poireau, préemballée",
+    "raw_carbs": null
+  },
+  {
+    "code": "20336",
+    "name": "Épinard, bouilli/cuit à l'eau",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "20202",
+    "name": "Champignon noir, séché",
+    "raw_carbs": null
+  },
+  {
+    "code": "20800",
+    "name": "Banane jaune, chair sans peau, cuite à la vapeur, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20803",
+    "name": "Chou dur ou chou caraïbe ou macabo, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20806",
+    "name": "Chayote ou christophine ou chouchou à peau blanche, chaire sans peau, sans noyau, appertisée, non égouttée, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20807",
+    "name": "Chayote ou christophine ou chouchou, chair et peau, sans noyau, cuite à la vapeur, surgelée, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20808",
+    "name": "Concombre, chair sans peau, avec pépins, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20809",
+    "name": "Concombre, chair et peau, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20810",
+    "name": "Cresson, feuille, cru, prélevé à la Martinique",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "20811",
+    "name": "Dachine, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20820",
+    "name": "Gombo, entier, appertisé, non égoutté, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20826",
+    "name": "Topinambour, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20827",
+    "name": "Kamanioc, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20828",
+    "name": "Massissi, chair, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20829",
+    "name": "Papaye verte, chair sans peau, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20830",
+    "name": "Papaye verte, chair sans peau, cuite à la vapeur, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20831",
+    "name": "Patate douce, pulpe, blanchie, surgelée, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20834",
+    "name": "Ti nain, chair sans peau, cuit à la vapeur, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "20835",
+    "name": "Tomate, entière, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13119",
+    "name": "Pruneau, sans noyau, cuit",
+    "raw_carbs": null
+  },
+  {
+    "code": "13402",
+    "name": "Ananas, chair sans peau, cru , prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13403",
+    "name": "Caïmite (ou pomme étoile ou pomme de lait), chair sans peau, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13404",
+    "name": "Cerise acérola, chair et peau, sans noyau, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13405",
+    "name": "Chadèque, chair sans peau, sans pépins, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13407",
+    "name": "Goyave, chair sans peau, purée, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13408",
+    "name": "Jus de carambole, prélevé à la Martinique, jus filtré",
+    "raw_carbs": null
+  },
+  {
+    "code": "13409",
+    "name": "Jus de carambole, prélevée à la Martinique, jus non filtré",
+    "raw_carbs": null
+  },
+  {
+    "code": "13410",
+    "name": "Jus de citron punch (variété petit calibre), pur jus, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13411",
+    "name": "Jus de citron vert (variété gros calibre), pur jus, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13412",
+    "name": "Jus de corossol, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13413",
+    "name": "Jus de fruit de la passion ou maracudja, prélevé à la Martinique, pur jus",
+    "raw_carbs": null
+  },
+  {
+    "code": "13414",
+    "name": "Jus de grenade, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13415",
+    "name": "Jus de lime, pur jus, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13419",
+    "name": "Jus de moubin, pur jus, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13420",
+    "name": "Jus de pamplemousse (variété locale), pur jus, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13430",
+    "name": "Melon, chair sans peau, sans pépins, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13431",
+    "name": "Orange (variété locale), chair sans peau, sans pépins, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13432",
+    "name": "Orange amère, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13433",
+    "name": "Pastèque, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13434",
+    "name": "Pomme cajou, chair et peau, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13435",
+    "name": "Pomme cannelle, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13436",
+    "name": "Pomme d'eau ou pomme malaca, chair sans peau, sans noyau, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13437",
+    "name": "Pomme liane, chair sans peau, avec pépins, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13438",
+    "name": "Prune de cythère, chair et peau, avec pépins, mûre, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13439",
+    "name": "Prune de cythère, chair et peau, avec pépins, verte ou immature, crue, prélevée à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "13440",
+    "name": "Fruit du jacquier ou jacque, chair sans peau, cru, prélevé à la Martinique",
+    "raw_carbs": null
+  },
+  {
+    "code": "6207",
+    "name": "Boeuf, rumsteck grillé/poêlé",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "36004",
+    "name": "Poulet, cuisse, viande et peau rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "36031",
+    "name": "Poulet, cuisse, viande et peau bouillie/cuite à l'eau",
+    "raw_carbs": "<0.55"
+  },
+  {
+    "code": "40004",
+    "name": "Cervelle, porc, braisée",
+    "raw_carbs": "<0.05"
+  },
+  {
+    "code": "30102",
+    "name": "Saucisse fumée à cuire",
+    "raw_carbs": null
+  },
+  {
+    "code": "30125",
+    "name": "Saucisse alsacienne fumée ou gendarme",
+    "raw_carbs": null
+  },
+  {
+    "code": "30151",
+    "name": "Merguez crue (aliment moyen)",
+    "raw_carbs": null
+  },
+  {
+    "code": "30152",
+    "name": "Merguez, pur boeuf, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "30153",
+    "name": "Merguez, boeuf et porc, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "30154",
+    "name": "Merguez, boeuf, mouton et porc, crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "30177",
+    "name": "Diot cru",
+    "raw_carbs": null
+  },
+  {
+    "code": "30750",
+    "name": "Saucisse viennoise crue",
+    "raw_carbs": null
+  },
+  {
+    "code": "30766",
+    "name": "Saucisse de bière",
+    "raw_carbs": null
+  },
+  {
+    "code": "30778",
+    "name": "Saucisse de langue à la pistache",
+    "raw_carbs": null
+  },
+  {
+    "code": "8109",
+    "name": "Confit de canard, viande (cuisse), sans peau, appertisé, réchauffé",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "8380",
+    "name": "Oeuf au jambon en gelée",
+    "raw_carbs": null
+  },
+  {
+    "code": "8501",
+    "name": "Andouille de Guéméné",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "8512",
+    "name": "Andouille de Vire",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "28505",
+    "name": "Corned-beef, appertisé",
+    "raw_carbs": "<0.1"
+  },
+  {
+    "code": "25997",
+    "name": "Cabillaud, cuit, sans précision (aliment moyen)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26003",
+    "name": "Carrelet ou plie ou plie commune, cuit à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26015",
+    "name": "Lieu noir, cuit",
+    "raw_carbs": "<1"
+  },
+  {
+    "code": "26019",
+    "name": "Maquereau, rôti/cuit au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26020",
+    "name": "Maquereau, frit",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26022",
+    "name": "Merlan, cuit à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26023",
+    "name": "Cabillaud, rôti/cuit au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26024",
+    "name": "Morue, salée, bouillie/cuite à l'eau",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26025",
+    "name": "Cabillaud, cuit à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26026",
+    "name": "Mulet, rôti/cuit au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26033",
+    "name": "Roussette ou petite roussette ou saumonette, cuite",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26041",
+    "name": "Thon, rôti/cuit au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26059",
+    "name": "Sole, cuite à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26060",
+    "name": "Sole, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26073",
+    "name": "Raie, cuite au court-bouillon",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26081",
+    "name": "Lotte ou baudroie, grillée/poêlée",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26093",
+    "name": "Espadon, rôti/cuit au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26120",
+    "name": "Merlu, cuit à l'étouffée",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26136",
+    "name": "Sardine, grillée/poêlée",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26211",
+    "name": "Saumon, élevage, cuit au micro-onde",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26217",
+    "name": "Saumon, élevage, bouilli/cuit à l'eau",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26998",
+    "name": "Truite saumonée, sautée/poêlée",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26999",
+    "name": "Anguille, cuite (aliment moyen)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27000",
+    "name": "Anguille, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27001",
+    "name": "Anguille, bouillie/cuite à l'eau",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27004",
+    "name": "Carpe, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27005",
+    "name": "Perche ou perche européenne, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27006",
+    "name": "Truite, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27007",
+    "name": "Truite ou truite fario, cuite à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27014",
+    "name": "Truite arc en ciel, élevage, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27015",
+    "name": "Truite arc en ciel, élevage, cuite à la vapeur",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27031",
+    "name": "Dorade royale ou daurade ou vraie daurade, rôtie/cuite au four",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26001",
+    "name": "Bar rayé ou bar d'Amérique, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26018",
+    "name": "Lotte ou baudroie, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26036",
+    "name": "Saumon, élevage, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26042",
+    "name": "Turbot, sauvage, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26043",
+    "name": "Cabillaud, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26047",
+    "name": "Lieu noir, surgelé, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26055",
+    "name": "Carrelet ou plie ou plie commune, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26057",
+    "name": "Limande, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26058",
+    "name": "Sole, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26063",
+    "name": "Rascasse ou rascasse de profondeur, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26075",
+    "name": "Loup de l'Atlantique, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26076",
+    "name": "Thon germon ou thon blanc, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26079",
+    "name": "Anchois, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26083",
+    "name": "Éperlan, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26085",
+    "name": "Rouget-barbet de roche, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26088",
+    "name": "Dorade royale ou daurade ou vraie daurade, élevage, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26095",
+    "name": "Merlan, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26104",
+    "name": "Saint-Pierre, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26128",
+    "name": "Grenadier (de roche), cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26130",
+    "name": "Julienne ou lingue, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26135",
+    "name": "Limande-sole, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26153",
+    "name": "Sabre, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26154",
+    "name": "Flétan du Groënland ou flétan noir ou flétan commun, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26201",
+    "name": "Turbot, élevage, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26206",
+    "name": "Bar commun ou loup (Méditerranée), élevage, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26208",
+    "name": "Baudroie rousse ou Lotte, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26210",
+    "name": "Sébaste du nord ou grand sébaste, ou dorade sébaste, ou daurade sébaste, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26213",
+    "name": "Hoki, tout lieu de pêche, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26214",
+    "name": "Hoki de Nouvelle-Zélande, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26219",
+    "name": "Grondin perlon, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26233",
+    "name": "Merlu blanc du Cap, surgelé, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26235",
+    "name": "Chinchard maigre, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27017",
+    "name": "Pangas, poisson-chat, machoiron, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27019",
+    "name": "Tilapia, cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27021",
+    "name": "Truite saumonée, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "27025",
+    "name": "Perche du Nil, crue",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "8080",
+    "name": "Rillettes de poisson, préemballées",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26005",
+    "name": "Caviar, semi-conserve",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "26186",
+    "name": "Maquereau, mariné",
+    "raw_carbs": null
+  },
+  {
+    "code": "19010",
+    "name": "Lait entier, cru",
+    "raw_carbs": null
+  },
+  {
+    "code": "12001",
+    "name": "Camembert, sans précision sur le type de lait (pasteurisé ou cru)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12003",
+    "name": "Fromage à pâte molle et croûte fleurie, non allégé en matière grasse (type camembert)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12006",
+    "name": "Camembert au lait cru ou thermisé",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12010",
+    "name": "Coulommiers",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12015",
+    "name": "Fromage à pâte molle type carré ou brique, à croûte fleurie, non allégé en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12022",
+    "name": "Brie de Melun",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12029",
+    "name": "Maroilles, laitier",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12031",
+    "name": "Neufchâtel",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12036",
+    "name": "Maroilles, sans précision",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12037",
+    "name": "Livarot",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12038",
+    "name": "Époisses",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12041",
+    "name": "Fromage à pâte molle et croûte lavée, non allégé en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12042",
+    "name": "Pont l'Évêque",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12045",
+    "name": "Reblochon",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12049",
+    "name": "Saint-Marcellin",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12052",
+    "name": "Saint-Félicien",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12064",
+    "name": "Boulette d'Avesne",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12810",
+    "name": "Fromage de chèvre demi-sec",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12812",
+    "name": "Fromage de chèvre bûche",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12815",
+    "name": "Fromage de chèvre sec",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12820",
+    "name": "Fromage de chèvre à pâte molle et croûte fleurie (type camembert, cabécou)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12824",
+    "name": "Fromage de brebis à pâte molle et croûte fleurie",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12832",
+    "name": "Crottin de chèvre, au lait cru",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12500",
+    "name": "Roquefort (fromage de brebis)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12521",
+    "name": "Fromage bleu d'Auvergne",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12522",
+    "name": "Fourme d'Ambert",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12523",
+    "name": "Fromage bleu des Causses",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12524",
+    "name": "Gorgonzola",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12526",
+    "name": "Bleu de Gex ou fromage bleu du Haut-Jura ou bleu de Septmoncel",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12099",
+    "name": "Emmental de Savoie ou emmenthal de Savoie",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12109",
+    "name": "Cantal jeune",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12110",
+    "name": "Comté",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12112",
+    "name": "Abondance",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12115",
+    "name": "Emmental ou emmenthal",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12720",
+    "name": "Fromage à pâte pressée non cuite, enrobé de cire, non allégé en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12721",
+    "name": "Fromage à pâte pressée non cuite, enrobé de cire, allégé en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12722",
+    "name": "Cantal entre-deux",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12724",
+    "name": "Cantal",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12729",
+    "name": "Edam",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12735",
+    "name": "Mimolette jeune (moins de 6 mois d'affinage)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12736",
+    "name": "Gouda",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12738",
+    "name": "Mimolette vieille (12 mois d'affinage minimum)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12740",
+    "name": "Mimolette, sans précision",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12741",
+    "name": "Fromage à pâte pressée non cuite type maasdam, non allégé en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12743",
+    "name": "Morbier",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12749",
+    "name": "Raclette (fromage)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12755",
+    "name": "Saint-Paulin (fromage à pâte pressée non cuite demi-ferme)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12760",
+    "name": "Tomme ou tome, allégée en matière grasse",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12776",
+    "name": "Raclette de Savoie (fromage)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "12816",
+    "name": "Fromage à pâte pressée demi-cuite",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "76060",
+    "name": "Eau minérale Perrier, embouteillée, gazeuse, faiblement minéralisée (Vergèse, 30)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "76079",
+    "name": "Eau minérale Appollinaris, embouteillée, plate, riche en sels minéraux (Allemagne)",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "11506",
+    "name": "Édulcorant à l'aspartame, en pastilles",
+    "raw_carbs": null
+  },
+  {
+    "code": "16050",
+    "name": "Huile ou graisse de coco, vierge",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "17270",
+    "name": "Huile d'olive vierge extra",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "17440",
+    "name": "Huile de tournesol",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "17850",
+    "name": "Huile de chanvre",
+    "raw_carbs": "<0.5"
+  },
+  {
+    "code": "16593",
+    "name": "Matière grasse tartinable à teneur en MG > 62%, demi-sel, standard",
+    "raw_carbs": "<0.5"
+  },
+  {
+    "code": "11220",
+    "name": "Vinaigre de vin rouge",
+    "raw_carbs": "tr"
+  },
+  {
+    "code": "13032",
+    "name": "Olive noire, en saumure, égouttée",
+    "raw_carbs": "<0.1"
+  },
+  {
+    "code": "31108",
+    "name": "Gelée royale",
+    "raw_carbs": null
+  },
+  {
+    "code": "11057",
+    "name": "Vanille, gousse",
+    "raw_carbs": null
+  },
+  {
+    "code": "11085",
+    "name": "Agar (algue), séché",
+    "raw_carbs": null
+  }
+]
