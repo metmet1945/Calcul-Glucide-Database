@@ -1,18 +1,1 @@
-{
-  "version": "0.2.0",
-  "schema": 1,
-  "counts": {
-    "ciqual": 3272,
-    "produits": 161,
-    "excluded": 212
-  },
-  "sha256": {
-    "ciqual.json": "01b989160d9aedf159040b1ec7988606afc8926be2ac241415785428942a376d",
-    "produits.json": "adbd906572ef722ae0a8585c80c77c283995a5dd65050b5b432d35731f3b74c1",
-    "excluded.json": "c9789d2e3534c779f87b72c7b27e85452f34c374e83b304c62452880add34880",
-    "categories.json": "cfc513303817d20399854a99b96e22b3412144f35f20834d7032dfd44d1cdab8",
-    "synonymes.json": "a2d7614f087f87de5d1afe54729e676c081011a5ae9702a1c4cc0bde898d17f3",
-    "portions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-  },
-  "updated_at": "2026-12-21T21:19:11.825151+00:00"
-}
+{"version":"0.5.0","schema":1,"counts":{"ciqual":3272,"produits":26810,"excluded":212},"sha256":{"catalogue/produits-005.json":"bf585c65966928d5007696b04379cbef303eae4d89a6cea47bbafabd2c38c722","synonymes.json":"a2d7614f087f87de5d1afe54729e676c081011a5ae9702a1c4cc0bde898d17f3","excluded.json":"c9789d2e3534c779f87b72c7b27e85452f34c374e83b304c62452880add34880","categories.json":"cfc513303817d20399854a99b96e22b3412144f35f20834d7032dfd44d1cdab8","catalogue/produits-002.json":"fb6c3e0d00ecc56f42deec55e7b4e4c4a0512d4ed9d2399f781011d55767e7ad","produits.json":"028cbbc43ff949f7c3e630f7818906993dd7ba38bbe36cda7a30d7c37b68bf15","catalogue/produits-006.json":"87ea3948933e6c7341787191ae864d8a56d5ad59369dac86550eb8dbb65cf64b","catalogue/produits-003.json":"e48e1d087e982c62a7780d0c5dddacdbb9f93b733c78cd878519e1c6a706ee7d","catalogue/produits-001.json":"7cdabd28a53d57edf2e63b7111578ec260196c2a2556687311188dd49dd4cd98","ciqual.json":"01b989160d9aedf159040b1ec7988606afc8926be2ac241415785428942a376d","catalogue/produits-004.json":"529ef58d0d1ef9195481eb81915e5d2f48e9cf6a82f8c19af36c289e0c43bddb","portions.json":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"},"updated_at":"2026-12-21T21:53:27.197939+00:00","product_parts":["catalogue/produits-001.json","catalogue/produits-002.json","catalogue/produits-003.json","catalogue/produits-004.json","catalogue/produits-005.json","catalogue/produits-006.json"]}
