@@ -1,1 +1,71 @@
-
+name: Portions Open Food Facts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogue-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Importer et verifier
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv,gzip,json,hashlib,pathlib,re,subprocess,math
+          from datetime import datetime,timezone
+          p=pathlib.Path('.')
+          def load(n): return json.loads((p/n).read_text())
+          def save(n,v): (p/n).write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n')
+          m=load('version.json')
+          for n,h in m['sha256'].items():
+              if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError(n)
+          rows=load('produits.json'); by={str(r['code']):r for r in rows}
+          path='/tmp/off.tsv.gz'
+          subprocess.run(['curl','-fsSL','--retry','3','--retry-delay','60','-o',path,'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'],check=True)
+          csv.field_size_limit(16*1024*1024)
+          count=0
+          with gzip.open(path,'rt',encoding='utf-8',newline='') as f:
+              reader=csv.DictReader(f,delimiter='\t')
+              if not {'code','serving_size','serving_quantity'}.issubset(reader.fieldnames): raise ValueError('Colonnes portions absentes')
+              for r in reader:
+                  o=by.get(r['code'])
+                  if o is None: continue
+                  label=r['serving_size'].strip()
+                  match=re.search(r'(?:^|\()\s*(\d+(?:[.,]\d+)?)\s*(g|ml)\s*\)?$',label,re.I)
+                  if not match: continue
+                  q=float(match[1].replace(',','.')); unit=match[2].lower()
+                  if not 0<q<=10000 or o['basis']!='100 '+unit: continue
+                  try: declared=float(r['serving_quantity'])
+                  except (ValueError,TypeError): continue
+                  if not math.isclose(q,declared,rel_tol=0.001): continue
+                  o.update(serving_size=label,serving_quantity=q,serving_unit=unit,serving_verified=False)
+                  count+=1
+          if not count: raise ValueError('Aucune portion compatible')
+          save('produits.json',rows)
+          parts=m.get('product_parts',[])
+          if parts:
+              if len(parts)!=(len(rows)+4999)//5000: raise ValueError('Decoupage inattendu')
+              for i,n in enumerate(parts): save(n,rows[i*5000:(i+1)*5000])
+          m['version']='0.9.'+str(int(m['version'].split('.')[-1])+1 if m['version'].startswith('0.9.') else 0)
+          m['updated_at']=datetime.now(timezone.utc).isoformat()
+          for n in ['produits.json',*parts]: m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
+          save('version.json',m)
+          print('Portions compatibles:',count,'Total produits:',len(rows))
+          PY
+      - name: Publier les changements
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add produits.json version.json LICENSES.md
+          if [ -d catalogue ]; then git add catalogue/; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Enrichissement portions Open Food Facts'
+          git push
