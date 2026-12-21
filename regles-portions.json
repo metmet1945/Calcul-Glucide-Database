@@ -1,0 +1,1 @@
+{"schema":1,"allowed_units":["g","ml"],"require_explicit_basis":true,"require_matching_unit":true,"require_label_check_off":true,"portion_requires_measured_quantity":true,"allow_density_conversion":false}
