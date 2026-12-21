@@ -1,4 +1,4 @@
-name: Import produits France
+name: Import catalogue France elargi
 on:
   workflow_dispatch:
 permissions:
@@ -45,21 +45,27 @@ jobs:
               if not required.issubset(reader.fieldnames or []): raise ValueError('Colonnes manquantes: '+str(required-set(reader.fieldnames or [])))
               print('Colonnes disponibles:', ', '.join(reader.fieldnames),flush=True)
               for r in reader:
-                  if len(products)>=50000: break
                   if 'en:france' not in (r.get('countries_tags') or '').split(','): continue
                   code=(r.get('code') or '').strip(); name=(r.get('product_name_fr') or r.get('product_name') or '').strip(); brand=(r.get('brands') or '').strip()
                   cats=(r.get('categories_tags') or '').split(',')
                   if not re.fullmatch(r'\d{8}|\d{12,14}',code) or code in products or not name or not brand or not cats[0]: continue
-                  if r.get('nutrition_data_per') and r.get('nutrition_data_per')!='100g': continue
-                  if any(any(k in x for k in ('beverage','drink','juice','milk','water','syrup')) for x in cats): continue
-                  # Sans unite nutritionnelle explicite, ne retenir que des solides identifies et vendus au poids.
                   qty=r.get('quantity') or ''
-                  if re.search(r'\d\s*(?:ml|cl|dl|l|litres?)\b',qty,re.I): continue
-                  solid={'en:biscuits','en:cookies','en:chocolates','en:chocolate-bars','en:crisps','en:potato-chips','en:breads','en:crackers','en:pastas','en:rice','en:breakfast-cereals','en:candies','en:cheeses','en:cakes','en:flours','en:nuts'}
-                  if not r.get('nutrition_data_per') and (not solid.intersection(cats) or not re.search(r'\d\s*(?:kg|g)\b',qty,re.I)): continue
+                  liquid=bool(re.search(r'\d\s*(?:ml|cl|dl|l|litres?)\b',qty,re.I))
+                  solid=bool(re.search(r'\d\s*(?:kg|g)\b',qty,re.I))
+                  # Do not infer nutrition basis from packaging volume.
+                  explicit=r.get('nutrition_data_per') or ''
+                  if explicit not in ('','100g','100ml'): continue
+                  if not explicit and (not solid or liquid): continue
+                  basis='100 ml' if explicit=='100ml' else '100 g'
                   c=number(r.get('carbohydrates_100g')); s=number(r.get('sugars_100g'))
                   if c is None or not 0<=c<=100 or (s is not None and (s<0 or s>c+0.5)): continue
-                  products[code]={'code':code,'name':name,'brand':brand,'carbs':c,'basis':'100 g','category':cats[0],'source':'Open Food Facts','source_url':'https://world.openfoodfacts.org/product/'+code,'search':norm(name+' '+brand),'verified':False,'basis_inferred':not bool(r.get('nutrition_data_per'))}
+                  products[code]={'code':code,'name':name,'brand':brand,'carbs':c,'basis':basis,'category':cats[-1],'categories_tags':cats,'source':'Open Food Facts','source_url':'https://world.openfoodfacts.org/product/'+code,'search':norm(name+' '+brand),'verified':False,'basis_inferred':not bool(r.get('nutrition_data_per'))}
+                  label=(r.get('serving_size') or '').strip()
+                  match=re.search(r'(?:^|\()\s*(\d+(?:[.,]\d+)?)\s*(g|ml)\s*\)?$',label,re.I)
+                  if match:
+                      q=number(match[1].replace(',','.')); unit=match[2].lower(); declared=number(r.get('serving_quantity'))
+                      if q and declared and 0<q<=10000 and basis=='100 '+unit and math.isclose(q,declared,rel_tol=0.001):
+                          products[code].update(serving_size=label,serving_quantity=q,serving_unit=unit,serving_verified=False)
                   img=r.get('image_small_url') or r.get('image_url') or ''
                   if img.startswith('https://images.openfoodfacts.org/'): products[code]['image_url']=img
                   if len(products)%5000==0: print('Produits retenus:',len(products),flush=True)
@@ -76,9 +82,21 @@ jobs:
           parts=[]
           for i in range(0,len(b),5000):
               n=f'catalogue/produits-{i//5000+1:03}.json'; save(n,b[i:i+5000]); parts.append(n)
-          m=dict(old); m['version']='0.5.'+str(int(old['version'].split('.')[-1])+1 if old['version'].startswith('0.5.') else 0)
+          m=dict(old); m['version']='0.10.'+str(int(old['version'].split('.')[-1])+1 if old['version'].startswith('0.10.') else 0)
           m['counts']={'ciqual':len(a),'produits':len(b),'excluded':len(e)}; m['updated_at']=datetime.now(timezone.utc).isoformat(); m['product_parts']=parts
           m['sha256']={n:hashlib.sha256((p/n).read_bytes()).hexdigest() for n in (set(old['sha256'])|set(parts)) if (p/n).is_file()}
+          # Rebuild the search index in the same commit.
+          aliases=load('synonymes.json')
+          index=[]
+          for source,rows in [('ciqual',a),('off',b)]:
+              for r in rows:
+                  code=str(r['code']); extra=aliases.get(code,[]) if source=='ciqual' else []
+                  index.append({'id':source+':'+code,'code':code,'source':source,'name':norm(r['name']),'brand':norm(r.get('brand') or ''),'aliases':[norm(x) for x in extra if isinstance(x,str)],'category':norm(r.get('category') or '')})
+          save('index-recherche.json',index)
+          if (p/'regles-recherche.json').exists():
+              rules=load('regles-recherche.json'); rules['count']=len(index); save('regles-recherche.json',rules)
+          for n in ['index-recherche.json','regles-recherche.json']:
+              if (p/n).exists(): m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
           save('version.json',m)
           print('Nouveaux produits:',len(b)-initial,'Total:',len(b),flush=True)
           PY
@@ -86,8 +104,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add produits.json version.json LICENSES.md
+          git add produits.json version.json LICENSES.md index-recherche.json regles-recherche.json
           if [ -d catalogue ]; then git add catalogue/; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Import catalogue France Open Food Facts'
           git push
+
