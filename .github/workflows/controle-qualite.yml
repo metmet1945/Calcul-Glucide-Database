@@ -26,7 +26,7 @@ jobs:
           m=load('version.json')
           for n,h in m['sha256'].items():
               if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError('Empreinte invalide: '+n)
-          a=load('ciqual.json'); b=load('produits.json'); counts=collections.Counter(); seen=set()
+          a=load('ciqual.json'); b=[r for n in (m.get('product_parts') or ['produits.json']) for r in load(n)]; counts=collections.Counter(); seen=set()
           for r in a+b:
               c=r['carbs']; assert type(c) in (int,float) and math.isfinite(c) and 0<=c<=100
               assert r['basis'] in ('100 g','100 ml') and r['name'] and r['source']
@@ -39,7 +39,6 @@ jobs:
               if r['carbs']==0: counts['zero_carbs']+=1
               if not r.get('image_url'): counts['missing_image']+=1
               if not re.fullmatch(r'\d{8}|\d{12,14}',code): counts['unusual_barcode']+=1
-          save('produits.json',b)
           (p/'catalogue').mkdir(exist_ok=True)
           parts=[]
           for i in range(0,len(b),5000):
@@ -54,7 +53,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add produits.json catalogue/ qualite.json version.json
+          git add -A
+          python -c "import pathlib,subprocess; files=subprocess.check_output(['git','diff','--cached','--name-only','--diff-filter=ACM','-z']).decode().split(chr(0)); assert all(pathlib.Path(f).stat().st_size < 95000000 for f in files if f)"
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Audit qualite catalogue'
           git push

@@ -27,7 +27,7 @@ jobs:
           m=load('version.json')
           for n,h in m['sha256'].items():
               if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError('Empreinte invalide: '+n)
-          a=load('ciqual.json'); b=load('produits.json')
+          a=load('ciqual.json'); b=[r for n in (m.get('product_parts') or ['produits.json']) for r in load(n)]
           # Explicit package quantities are not evidence of nutrition reference units.
           # Publish generic measurement shortcuts, not guessed food-specific serving weights.
           presets={'weight_g':[25,50,100,150,200,250],'volume_ml':[100,125,150,200,250,330,500], 'note':'Raccourcis de saisie uniquement; aucune portion ni densite supposee.'}
@@ -54,7 +54,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add raccourcis-quantites.json boissons-ciqual.json regles-portions.json enrichissement.json version.json
+          git add -A
+          python -c "import pathlib,subprocess; files=subprocess.check_output(['git','diff','--cached','--name-only','--diff-filter=ACM','-z']).decode().split(chr(0)); assert all(pathlib.Path(f).stat().st_size < 95000000 for f in files if f)"
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Enrichissement prudent des boissons et quantites'
           git push

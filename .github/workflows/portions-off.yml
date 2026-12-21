@@ -27,7 +27,7 @@ jobs:
           m=load('version.json')
           for n,h in m['sha256'].items():
               if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h: raise ValueError(n)
-          rows=load('produits.json'); by={str(r['code']):r for r in rows}
+          rows=[r for n in (m.get('product_parts') or ['produits.json']) for r in load(n)]; by={str(r['code']):r for r in rows}
           path='/tmp/off.tsv.gz'
           subprocess.run(['curl','-fsSL','--retry','3','--retry-delay','60','-o',path,'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'],check=True)
           csv.field_size_limit(16*1024*1024)
@@ -49,14 +49,13 @@ jobs:
                   o.update(serving_size=label,serving_quantity=q,serving_unit=unit,serving_verified=False)
                   count+=1
           if not count: raise ValueError('Aucune portion compatible')
-          save('produits.json',rows)
           parts=m.get('product_parts',[])
           if parts:
               if len(parts)!=(len(rows)+4999)//5000: raise ValueError('Decoupage inattendu')
               for i,n in enumerate(parts): save(n,rows[i*5000:(i+1)*5000])
           m['version']='0.9.'+str(int(m['version'].split('.')[-1])+1 if m['version'].startswith('0.9.') else 0)
           m['updated_at']=datetime.now(timezone.utc).isoformat()
-          for n in ['produits.json',*parts]: m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
+          for n in parts: m['sha256'][n]=hashlib.sha256((p/n).read_bytes()).hexdigest()
           save('version.json',m)
           print('Portions compatibles:',count,'Total produits:',len(rows))
           PY
@@ -64,7 +63,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add produits.json version.json LICENSES.md
+          git add -A
+          python -c "import pathlib,subprocess; files=subprocess.check_output(['git','diff','--cached','--name-only','--diff-filter=ACM','-z']).decode().split(chr(0)); assert all(pathlib.Path(f).stat().st_size < 95000000 for f in files if f)"
           if [ -d catalogue ]; then git add catalogue/; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Enrichissement portions Open Food Facts'
