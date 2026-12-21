@@ -1,0 +1,61 @@
+name: Recherche intelligente catalogue
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogue-import
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construire index de recherche
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, re, unicodedata
+          from datetime import datetime, timezone
+          p=pathlib.Path('.')
+          def load(n): return json.loads((p/n).read_text(encoding='utf-8'))
+          def save(n,v): (p/n).write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+          def digest(n): return hashlib.sha256((p/n).read_bytes()).hexdigest()
+          def norm(s):
+              s=s.casefold().replace('œ','oe').replace('æ','ae')
+              return ' '.join(re.findall(r'[a-z0-9]+',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode()))
+          m=load('version.json')
+          for n,h in m['sha256'].items():
+              if digest(n)!=h: raise ValueError('Empreinte invalide: '+n)
+          aliases=load('synonymes.json')
+          assert isinstance(aliases,dict)
+          groups=[('ciqual',load('ciqual.json')),('off',load('produits.json'))]
+          index=[]; seen=set()
+          for source,rows in groups:
+              for r in rows:
+                  code=str(r['code']); key=source+':'+code
+                  if key in seen: raise ValueError('Identifiant duplique: '+key)
+                  seen.add(key)
+                  name=norm(r['name']); brand=norm(r.get('brand') or '')
+                  extra=aliases.get(code,[]) if source=='ciqual' else []
+                  if not isinstance(extra,list): raise ValueError('Alias invalide: '+code)
+                  index.append({'id':key,'code':code,'source':source,'name':name,'brand':brand,'aliases':sorted(set(norm(x) for x in extra if isinstance(x,str) and norm(x))),'category':norm(r.get('category') or '')})
+          index.sort(key=lambda r:(r['source'],r['name'],r['code']))
+          save('index-recherche.json',index)
+          save('regles-recherche.json',{'normalisation':'NFKD, minuscules, oe, ae, ponctuation vers espaces','ranking':['code exact','nom exact','alias exact','prefixe nom','tous les mots dans nom et marque','categorie'],'fuzzy':'A implementer dans application; suggestions uniquement, jamais selection automatique','preserve_distinctions':['cru','cuit','sec','reconstitue','sans sucre','egoutte'],'count':len(index)})
+          m['version']='0.8.'+str(int(m['version'].split('.')[-1])+1 if m['version'].startswith('0.8.') else 0)
+          m['updated_at']=datetime.now(timezone.utc).isoformat()
+          m['sha256'].update({n:digest(n) for n in ['index-recherche.json','regles-recherche.json']})
+          save('version.json',m)
+          print('Fiches indexees:',len(index),'Alias CIQUAL:',sum(len(r['aliases']) for r in index))
+          PY
+      - name: Publier index
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index-recherche.json regles-recherche.json version.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Index de recherche alimentaire'
+          git push
